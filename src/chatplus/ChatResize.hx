@@ -104,7 +104,7 @@ class ChatResize {
 
     function onDragEvent(flow:Dynamic, interactive:Dynamic, e:Dynamic):Void {
         try {
-            var kind = Type.enumConstructor(G.field(e, "kind"));
+            var kind = G.enumName(G.field(e, "kind"));
 
             if (kind == "EMove") {
                 var p = pointer();

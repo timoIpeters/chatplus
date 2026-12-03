@@ -102,7 +102,7 @@ class CommandRunner {
         }
 
         var reason = G.call("st.Group", "hasInvitePlayerAllowed", group);
-        if (Type.enumConstructor(reason) != "Ok") {
+        if (G.enumName(reason) != "Ok") {
             return error(G.staticCall("HText", "reason", [reason]));
         }
 
@@ -173,7 +173,7 @@ class CommandRunner {
         var targetName = target.name;
         var reason = G.call("st.FriendList", "addFriend", friends,
             [target.uid, (ok:Bool) -> if (!ok) ChatPlus.addSystemMessage(Texts.get("friend.failed", [targetName]), true, true, null, true)]);
-        if (Type.enumConstructor(reason) != "Ok") {
+        if (G.enumName(reason) != "Ok") {
             return error(G.staticCall("HText", "reason", [reason]));
         }
 

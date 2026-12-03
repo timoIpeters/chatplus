@@ -99,6 +99,13 @@ class Game {
         throw "Game enum constructor unavailable: " + type + "." + name;
     }
 
+    /// Constructor name of a game enum value, read from the value's own HashLink type.
+    public static function enumName(value:Dynamic):String {
+        var names = enumConstructors(hl.Type.getDynamic(value));
+
+        return @:privateAccess String.fromUCS2(names[Type.enumIndex(value)]);
+    }
+
     // Retypes the pointer without a runtime check: a plain `cast` compiles to a SafeCast, which throws.
     static function asType(resolved:hl.Bytes):hl.Type {
         var box = new hl.NativeArray<hl.Bytes>(1);
