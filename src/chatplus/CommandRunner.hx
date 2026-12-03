@@ -78,13 +78,8 @@ class CommandRunner {
         }
 
         heldWhispers.remove(key);
-        var channelType = HlxRuntime.resolveType("st.Channel");
-        if (channelType == null) {
-            throw "Game type unavailable: st.Channel";
-        }
-
         // Same channel as "Send message" in the player menu: it is added to the dropdown and selected.
-        var channel = HlxRuntime.constructEnum(channelType, "Player", [target.uid, target.name]);
+        var channel = G.enumValue("st.Channel", "Player", [target.uid, target.name]);
         G.call("ui.hud.ChatBox", "setChannel", chat, [channel]);
 
         return message;

@@ -76,6 +76,50 @@ class Game {
         return HlxRuntime.callResolved(m, args);
     }
 
+    /// Value of the game enum `type` built with the constructor `name`. HashLink builds it, so it follows the running
+    /// VM's enum layout (`HlxRuntime.constructEnum` reads constructors with the bytecode v6 layout and crashes on v7).
+    public static function enumValue(type:String, name:String, args:Array<Dynamic>):Dynamic {
+        var resolved = HlxRuntime.resolveType(type);
+        if (resolved == null) {
+            throw "Game type unavailable: " + type;
+        }
+
+        var t = asType(resolved);
+        var names = enumConstructors(t);
+        for (i in 0...names.length) {
+            if (@:privateAccess String.fromUCS2(names[i]) == name) {
+                var values = new hl.NativeArray<Dynamic>(args.length);
+                for (j in 0...args.length) {
+                    values[j] = args[j];
+                }
+
+                return allocEnum(t, i, values, args.length);
+            }
+        }
+
+        throw "Game enum constructor unavailable: " + type + "." + name;
+    }
+
+    // `resolveType` returns the game's `hl_type*` as `hl.Bytes`. A `cast` to `hl.Type` compiles to a checked SafeCast that
+    // throws, and HashLink checks native signatures at load, so the pointer is passed through an untyped native array.
+    static function asType(resolved:hl.Bytes):hl.Type {
+        var box = new hl.NativeArray<hl.Bytes>(1);
+        box[0] = resolved;
+        var types:hl.NativeArray<hl.Type> = cast box;
+
+        return types[0];
+    }
+
+    @:hlNative("std", "type_enum_fields")
+    static function enumConstructors(type:hl.Type):hl.NativeArray<hl.Bytes> {
+        return null;
+    }
+
+    @:hlNative("std", "alloc_enum_dyn")
+    static function allocEnum(type:hl.Type, index:Int, args:hl.NativeArray<Dynamic>, nargs:Int):Dynamic {
+        return null;
+    }
+
     public static function staticField(type:String, name:String):Dynamic {
         var t = HlxRuntime.resolveType(type);
         return t == null ? null : HlxRuntime.resolveStaticField(t, name);

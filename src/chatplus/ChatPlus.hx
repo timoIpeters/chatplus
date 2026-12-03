@@ -508,12 +508,7 @@ class ChatPlus {
     /// one of the mod's notes: shown by `NoteFormat` instead of the `[HH:MM] [System]` header, and may span several lines (`\n`).
     /// With `sender`, right-clicking the line opens the game's player menu for that account.
     public static function addSystemMessage(text:String, plain = false, prefix = true, ?sender:{name:String, uid:String}, error = false):Void {
-        var channelType = HlxRuntime.resolveType("st.Channel");
-        if (channelType == null) {
-            throw "Game type unavailable: st.Channel";
-        }
-
-        var channel = HlxRuntime.constructEnum(channelType, "System", [null]);
+        var channel = G.enumValue("st.Channel", "System", [null]);
         // localReceiveMessage only stamps the message and appends it to the static history; it never reads `this`.
         G.call("st.player.ChatClient", "localReceiveMessage", null,
             [{channel: channel, sender: sender, text: text, notify: null, args: plain ? {chatPlus: true, noPrefix: !prefix, error: error} : null}]);
