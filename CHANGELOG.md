@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - No game version limit: the mod stays enabled after game updates. Checked against Farever 0.4.0.34385.
 
+### Fixed
+
+- Chat commands and the mod's messages work again on Farever 0.4.0.34385. They failed with "Access violation".
+
 ## [1.2.1] - 2026-12-03
 
 ### Changed
