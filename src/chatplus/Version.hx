@@ -2,7 +2,7 @@ package chatplus;
 
 /// The mod's version, shown at start in `hlx.log` and by `/chatplus`. `release.sh` names the zip after it.
 class Version {
-    public static inline var VERSION = "1.2.0";
+    public static inline var VERSION = "1.2.1";
 
     /// Newest Farever version the mod supports, e.g. "0.3.1.32082", or "" for no limit. `release.sh` writes it to
     /// `mod.info` (hlx-core skips the mod on newer game versions) and appends `-max<version>` to the Nexus version
