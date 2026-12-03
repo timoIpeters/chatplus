@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Chat commands and the mod's messages work again on Farever 0.4.0.34385. They failed with "Access violation".
+- Resizing the chat, `/invite` and `/friend` work again on Farever 0.4.0.34385. They failed with "Can't cast ... to hl.BaseType".
 
 ## [1.2.1] - 2026-12-03
 
