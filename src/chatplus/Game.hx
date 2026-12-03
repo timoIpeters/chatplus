@@ -76,8 +76,7 @@ class Game {
         return HlxRuntime.callResolved(m, args);
     }
 
-    /// Value of the game enum `type` built with the constructor `name`. HashLink builds it, so it follows the running
-    /// VM's enum layout (`HlxRuntime.constructEnum` reads constructors with the bytecode v6 layout and crashes on v7).
+    /// Value of the game enum `type` with the constructor `name`, built by HashLink.
     public static function enumValue(type:String, name:String, args:Array<Dynamic>):Dynamic {
         var resolved = HlxRuntime.resolveType(type);
         if (resolved == null) {
@@ -100,8 +99,7 @@ class Game {
         throw "Game enum constructor unavailable: " + type + "." + name;
     }
 
-    // `resolveType` returns the game's `hl_type*` as `hl.Bytes`. A `cast` to `hl.Type` compiles to a checked SafeCast that
-    // throws, and HashLink checks native signatures at load, so the pointer is passed through an untyped native array.
+    // Retypes the pointer without a runtime check: a plain `cast` compiles to a SafeCast, which throws.
     static function asType(resolved:hl.Bytes):hl.Type {
         var box = new hl.NativeArray<hl.Bytes>(1);
         box[0] = resolved;
